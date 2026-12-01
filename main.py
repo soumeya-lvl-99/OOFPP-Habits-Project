@@ -3,7 +3,11 @@ from operations import (
     list_habits, find_habit, add_habit,
     delete_habit, check_off_habit
 )
-from analytics import current_streak, longest_streak
+from analytics import (
+    current_streak, longest_streak,
+    get_all_habits, get_habits_by_periodicity,
+    get_overall_longest_streak
+)
 
 
 def select_periodicity():
@@ -102,20 +106,20 @@ def analytics_menu(habit_objects):
         choice = input("Choose an option: ")
 
         if choice == "1":
-            display_habits(list_habits(habit_objects))
+            display_habits(get_all_habits(habit_objects))
 
         elif choice == "2":
-            display_habits(list_habits(
+            display_habits(get_habits_by_periodicity(
                 habit_objects, "Daily"
             ))
 
         elif choice == "3":
-            display_habits(list_habits(
+            display_habits(get_habits_by_periodicity(
                 habit_objects, "Weekly"
             ))
 
         elif choice == "4":
-            display_habits(list_habits(
+            display_habits(get_habits_by_periodicity(
                 habit_objects, "Monthly"
             ))
 
@@ -125,7 +129,7 @@ def analytics_menu(habit_objects):
             if periodicity is None:
                 continue
 
-            display_habits(list_habits(
+            display_habits(get_habits_by_periodicity(
                 habit_objects, periodicity
             ))
 
@@ -148,12 +152,16 @@ def analytics_menu(habit_objects):
                 default=None
             )
 
-            if best_habit is None or longest_streak(best_habit) == 0:
+            overall_streak = get_overall_longest_streak(
+                habit_objects
+            )
+
+            if best_habit is None or overall_streak == 0:
                 print("No completed habits yet :(")
             else:
                 print("Habit:", best_habit.task)
                 print("Periodicity:", best_habit.periodicity)
-                print("Longest streak:", longest_streak(best_habit))
+                print("Longest streak:", overall_streak)
 
         elif choice == "8":
             break
