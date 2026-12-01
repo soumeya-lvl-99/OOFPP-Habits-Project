@@ -85,3 +85,24 @@ def longest_streak(habit):
         previous_date = date
 
     return longest
+
+
+
+
+def get_all_habits(habit_objects):
+    """Return all currently tracked habits."""
+    return list(habit_objects)
+
+
+def get_habits_by_periodicity(habit_objects, periodicity):
+    """Return habits with the selected periodicity."""
+    return list(filter(
+        lambda habit: habit.periodicity == periodicity,
+        habit_objects
+    ))
+
+
+def get_overall_longest_streak(habit_objects):
+    """Return the longest streak across all habits."""
+    return max(map(longest_streak, habit_objects), default=0)
+
