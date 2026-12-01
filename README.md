@@ -323,6 +323,17 @@ to preserve the original application dataset.
 https://github.com/soumeya-lvl-99/OOFPP-Habits-Project
 
 ---
+## 13. PROJECT PORTFOLIO DOCUMENTATION
+
+The following documentation constitutes the complete technical and academic record of the project lifecycle.
+
+| PHASE | DOCUMENT TITLE | ACCESS |
+|---|---|---|
+| 01 | Technical Conception | [View PDF](Soumeya-Smahi_9210980_OOFPP_Habits_Submission_Conception.pdf) |
+| 02 | Software Development | [View PDF](Smahi-Soumeya_9210980_OOFPP_Habits_Submission_Developement.pdf) |
+| 03 | Project Finalization | [View PDF](Smahi-Soumeya_9210980_OOFPP_Habits_Submission_Finalization.pdf-2.pdf) |
+
+---
 
 
 
